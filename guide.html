@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>文件大管家 · 使用说明</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
 :root{color-scheme:light dark;font:17px/1.72 system-ui,sans-serif;background:#f4f8ff;color:#142b49;--card:white;--link:#165abc}
 body{margin:0}main{max-width:42rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem) 4rem;overflow-wrap:anywhere}
@@ -13,11 +16,41 @@ nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}nav a{padding:.45rem 0}
 .hero a{color:white;display:inline-block;padding:.5rem 0;font-weight:600}
 img,video{display:block;max-width:100%;max-height:62vh;margin:1rem auto;border-radius:12px}
 @media(prefers-color-scheme:dark){:root{background:#0f1d32;color:#eef5ff;--card:#1d3451;--link:#9ed1ff}}
+#video video{width:100%;max-height:none;aspect-ratio:16/9;background:#190e38}
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.chapters a{display:flex;align-items:center;gap:.6rem;text-decoration:none;background:color-mix(in srgb,var(--link) 8%,transparent);border-radius:12px;padding:.65rem .8rem;font-weight:600}
+.chapters a[aria-current]{color:white;background:#493698}
+.chapters span{font-variant-numeric:tabular-nums;font-size:.85rem;opacity:.9}
+@media(max-width:530px){.chapters a{flex-direction:column;align-items:flex-start;gap:.1rem;font-size:.94rem}}
 </style></head><body><main>
 <div class="hero"><h1>文件大管家使用说明</h1>
 <p>从电脑传文件、用手机整理资料，或在睡前听几首歌。</p>
 <a href="index.html">返回技术支持</a></div>
 <nav><a href="#send">电脑互传</a><a href="#near">设备互传</a><a href="#organize">文件整理</a><a href="#import">导入</a><a href="#music">音乐定时</a><a href="#read">预览</a><a href="#text">文本和扫码</a><a href="#settings">设置</a><a href="#video">操作视频</a></nav>
+<section id="video"><h2>操作视频</h2>
+<p>点播放看完整演示，或选一个章节直接开始。全程配有文字提示，无需开声音。</p>
+<video id="player" aria-label="文件大管家操作指南" controls playsinline muted preload="none" poster="guide/quickstart.jpg" src="guide/quickstart.mp4"></video>
+<nav class="chapters" aria-label="按章节播放">
+<a href="guide/quickstart.mp4#t=0" data-time="0"><span>00:00</span>电脑互传</a>
+<a href="guide/quickstart.mp4#t=32" data-time="32"><span>00:32</span>设备互传</a>
+<a href="guide/quickstart.mp4#t=52" data-time="52"><span>00:52</span>文本和扫码</a>
+<a href="guide/quickstart.mp4#t=76" data-time="76"><span>01:16</span>音乐定时</a>
+</nav>
+<details><summary>按设备查看音乐定时</summary><nav><a href="guide/iPhone.mp4">iPhone</a><a href="guide/iPad.mp4">iPad</a><a href="guide/Duo.mp4">iPhone Duo</a></nav></details>
+<script>
+const player=document.querySelector('#player'), chapters=[...document.querySelectorAll('.chapters a')];
+for(const link of chapters)link.addEventListener('click',event=>{
+ event.preventDefault();
+ player.currentTime=Number(link.dataset.time);
+ player.play().catch(()=>{location.href=link.href});
+});
+player.addEventListener('timeupdate',()=>{
+ for(const [i,a] of chapters.entries()){
+  if(player.currentTime>=Number(a.dataset.time)&&(!chapters[i+1]||player.currentTime<Number(chapters[i+1].dataset.time)))a.setAttribute('aria-current','step');
+  else a.removeAttribute('aria-current');
+ }
+});
+</script></section>
 <section id="send"><h2>用电脑浏览器传文件</h2><ol>
 <li>电脑和手机连接同一可信 Wi-Fi。打开「其它 → 设置」，先设置「网页访问密码」，再开启「通过 WiFi 访问」，允许访问本地网络。</li>
 <li>让文件大管家保持在前台。把设置页显示的完整地址输入电脑浏览器地址栏。提示登录时，用户名填 <b>ifm</b>，密码填刚设置的网页访问密码。</li>
@@ -26,10 +59,6 @@ img,video{display:block;max-width:100%;max-height:62vh;margin:1rem auto;border-r
 <section id="near"><h2>从另一台 iPhone 或 iPad 取文件</h2><p>两台设备连接同一 Wi-Fi，在发送端开启共享并保持应用在前台。在接收端点首页左下角「＋」，选择附近设备，找到对方的文件大管家。按提示输入对方的网页访问密码，选择文件下载到本地。</p><p>找不到对方时，检查两端的本地网络权限，刷新设备列表。</p></section>
 <section id="organize"><h2>在首页整理文件</h2><p>点文件夹展开或收起内容。长按文件查看可用操作。批量处理时点「编辑」，选择文件后再操作。删除前请核对文件名并备份重要资料。</p><p>「其它 → 文件归类」会移动文件，将识别出的图片、影音和文档放入对应文件夹。希望保留当前目录结构时，请不要执行归类。</p><img src="guide/organize.jpg" loading="lazy" alt="在其它菜单中选择文件归类"></section>
 <section id="import"><h2>导入照片、视频和音乐</h2><p>点首页左下角「＋」，选择照片、视频或音乐图标。照片可单张或多选导入。视频可从相册批量选择，导入后在 Movies 中查看。音乐资料库中受保护或尚未下载的曲目可能无法导入。</p><p>大文件也可用数据线连接 Mac，在访达中选择设备，进入「文件」并将文件拖入文件大管家。</p><img src="guide/import.jpg" loading="lazy" alt="相册视频导入页右上角的选取按钮"></section>
-<section id="video"><h2>22 秒学会睡眠定时</h2><p>点播放观看。三个版本展示相同操作，选择适合你的屏幕即可。</p>
-<video id="player" controls playsinline muted preload="none" poster="guide/Duo.jpg" src="guide/Duo.mp4"></video>
-<nav aria-label="切换设备"><a href="guide/iPhone.mp4">iPhone</a><a href="guide/iPad.mp4">iPad</a><a href="guide/Duo.mp4">iPhone Duo</a></nav>
-<script>const player=document.querySelector('#player');document.querySelectorAll('#video nav a').forEach(a=>a.onclick=e=>{e.preventDefault();player.poster=a.href.replace('.mp4','.jpg');player.src=a.href;player.play().catch(()=>{});});</script></section>
 <section id="music"><h2>选歌和睡眠定时</h2><ol>
 <li>打开 Music 或存放歌曲的文件夹，点一首歌开始播放。</li>
 <li>点右上角列表按钮查看队列，点歌名切歌，点音符返回封面。</li>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文件大管家 · 使用说明</title>
+<style>
+:root{color-scheme:light dark;font:17px/1.72 system-ui,sans-serif;background:#f4f8ff;color:#142b49;--card:white;--link:#165abc}
+body{margin:0}main{max-width:42rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem) 4rem;overflow-wrap:anywhere}
+h1{font-size:1.75rem;line-height:1.35;margin:.7rem 0}h2{font-size:1.2rem;margin:0}section{background:var(--card);padding:1rem 1.15rem;border-radius:18px;margin:1rem 0}
+p{margin:.6rem 0}ol{padding-left:1.4rem;margin-bottom:.4rem}li+li{margin-top:.5rem}a{color:var(--link);text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem}nav a{padding:.45rem 0}
+.hero{background:linear-gradient(125deg,#17365c,#29578b);color:white;padding:1.25rem;border-radius:20px;margin-bottom:1rem}
+.hero a{color:white;display:inline-block;padding:.5rem 0;font-weight:600}
+img,video{display:block;max-width:100%;max-height:62vh;margin:1rem auto;border-radius:12px}
+@media(prefers-color-scheme:dark){:root{background:#0f1d32;color:#eef5ff;--card:#1d3451;--link:#9ed1ff}}
+</style></head><body><main>
+<div class="hero"><h1>文件大管家使用说明</h1>
+<p>从电脑传文件、用手机整理资料，或在睡前听几首歌。</p>
+<a href="index.html">返回技术支持</a></div>
+<nav><a href="#send">电脑互传</a><a href="#near">设备互传</a><a href="#organize">文件整理</a><a href="#import">导入</a><a href="#music">音乐定时</a><a href="#read">预览</a><a href="#text">文本和扫码</a><a href="#settings">设置</a><a href="#video">操作视频</a></nav>
+<section id="send"><h2>用电脑浏览器传文件</h2><ol>
+<li>电脑和手机连接同一可信 Wi-Fi。打开「其它 → 设置」，先设置「网页访问密码」，再开启「通过 WiFi 访问」，允许访问本地网络。</li>
+<li>让文件大管家保持在前台。把设置页显示的完整地址输入电脑浏览器地址栏。提示登录时，用户名填 <b>ifm</b>，密码填刚设置的网页访问密码。</li>
+<li>选择一个文件上传，等到显示成功再操作。要把文件取回电脑，打开网页的文件列表，选择文件下载。</li>
+</ol><p>HTTP 传输未加密。请使用独立密码，传完关闭共享。若打不开网页，检查两端网络，换用显示的数字地址，避开限制设备互访的访客网络。</p><img src="guide/send.jpg" loading="lazy" alt="打开 Wi-Fi 访问后显示的示例地址，请以自己设备为准"></section>
+<section id="near"><h2>从另一台 iPhone 或 iPad 取文件</h2><p>两台设备连接同一 Wi-Fi，在发送端开启共享并保持应用在前台。在接收端点首页左下角「＋」，选择附近设备，找到对方的文件大管家。按提示输入对方的网页访问密码，选择文件下载到本地。</p><p>找不到对方时，检查两端的本地网络权限，刷新设备列表。</p></section>
+<section id="organize"><h2>在首页整理文件</h2><p>点文件夹展开或收起内容。长按文件查看可用操作。批量处理时点「编辑」，选择文件后再操作。删除前请核对文件名并备份重要资料。</p><p>「其它 → 文件归类」会移动文件，将识别出的图片、影音和文档放入对应文件夹。希望保留当前目录结构时，请不要执行归类。</p><img src="guide/organize.jpg" loading="lazy" alt="在其它菜单中选择文件归类"></section>
+<section id="import"><h2>导入照片、视频和音乐</h2><p>点首页左下角「＋」，选择照片、视频或音乐图标。照片可单张或多选导入。视频可从相册批量选择，导入后在 Movies 中查看。音乐资料库中受保护或尚未下载的曲目可能无法导入。</p><p>大文件也可用数据线连接 Mac，在访达中选择设备，进入「文件」并将文件拖入文件大管家。</p><img src="guide/import.jpg" loading="lazy" alt="相册视频导入页右上角的选取按钮"></section>
+<section id="video"><h2>22 秒学会睡眠定时</h2><p>点播放观看。三个版本展示相同操作，选择适合你的屏幕即可。</p>
+<video id="player" controls playsinline muted preload="none" poster="guide/Duo.jpg" src="guide/Duo.mp4"></video>
+<nav aria-label="切换设备"><a href="guide/iPhone.mp4">iPhone</a><a href="guide/iPad.mp4">iPad</a><a href="guide/Duo.mp4">iPhone Duo</a></nav>
+<script>const player=document.querySelector('#player');document.querySelectorAll('#video nav a').forEach(a=>a.onclick=e=>{e.preventDefault();player.poster=a.href.replace('.mp4','.jpg');player.src=a.href;player.play().catch(()=>{});});</script></section>
+<section id="music"><h2>选歌和睡眠定时</h2><ol>
+<li>打开 Music 或存放歌曲的文件夹，点一首歌开始播放。</li>
+<li>点右上角列表按钮查看队列，点歌名切歌，点音符返回封面。</li>
+<li>点月亮按钮，选择「按分钟定时」「播完当前曲」或「播完指定首数」。指定首数包含当前曲，手动切歌不计数。</li>
+<li>查看标题下的剩余时间或首数。想继续播放，重新点月亮并选「关闭定时」。</li></ol>
+<p>播放页音量与系统媒体音量同步。需要续播时，在「其它 → 设置 → 音乐控制设置」中检查播放位置选项。</p><img src="guide/music.jpg" loading="lazy" alt="睡眠定时的三种选择"></section>
+<section id="read"><h2>查看资料和影音</h2><p>点文件名打开图片、文本、PDF 或视频。预览图片时轻点画面显示工具栏，再点分享按钮。视频可拖动进度条定位。部分格式能否播放取决于实际编码。</p><p>需要解压时，长按 ZIP 或 RAR 文件查看解压选项，先确认本机空间充足。</p></section>
+<section id="text"><h2>从电脑发送文字，或扫码保存</h2><p>在电脑的共享网页输入文字并发送，回到 App 的「其它 → 文本历史」查看。也可以点「添加」自行录入。过长的内容请分段发送。</p><p>打开「其它 → 二维码」，允许使用相机，将二维码或条形码放进扫描框。打开链接前请先确认来源。</p><img src="guide/text.jpg" loading="lazy" alt="添加自定义文本时可取消或确定"></section>
+<section id="settings"><h2>调整外观和访问权限</h2><p>在「其它 → 设置」顶部选择浅色、深色或跟随系统。应用的「密码保护」限制本机打开应用，和「网页访问密码」分开设置。</p><p>需要帮助时可在设置里查看隐私政策或提出意见。反馈时请说明设备、系统版本和操作步骤，避免发送密码及私人文件。</p><img src="guide/settings.jpg" loading="lazy" alt="深色外观下的设置页面"></section>
+<a href="#send">返回电脑互传</a>
+</main></body></html>
